@@ -1,0 +1,19 @@
+.{
+    .name = .zig_webgpu,
+    .version = "0.0.0",
+    .fingerprint = 0x6980a108b25be7e4, // Changing this has security and trust implications.
+    .minimum_zig_version = "0.15.2",
+    .dependencies = .{
+        .three = .{
+            .path = "./libs/three"
+        },
+        .emsdk = .{
+            .path = "./libs/emsdk"
+        },
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+}

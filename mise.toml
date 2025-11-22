@@ -1,0 +1,9 @@
+[tools]
+zig = "0.15.2"
+
+[env]
+EMSDK_VERSION = "4.0.19"
+
+[hooks.enter]
+shell = "zsh"
+script = "source bin/.mise.env.sh"

@@ -1,0 +1,7 @@
+# project
+old
+libs
+
+# zig
+.zig-cache/
+zig-out/

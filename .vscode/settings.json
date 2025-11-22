@@ -1,0 +1,41 @@
+{
+  "files.exclude": {
+    ".vscode": true,
+    "old": true,
+    "zig-out": true
+  },
+  //   // ZIG
+  // "zig.buildOnSave": false,
+  "zig.buildOnSaveProvider": "zls",
+  "zig.formattingProvider": "zls",
+  "zig.zls.enabled": "on",
+  // https://zigtools.org/zls/guides/build-on-save/
+  //"zig.zls.enableBuildOnSave": true,
+  "zig.zls.inlayHintsShowVariableTypeHints": true,
+  "zig.zls.inlayHintsHideRedundantParamNames": true,
+  "zig.zls.inlayHintsHideRedundantParamNamesLastToken": true,
+  "zig.zls.highlightGlobalVarDeclarations": true,
+  "zig.zls.skipStdReferences": true,
+  // does not seem to work...
+  // "zig.zls.buildOnSaveArgs": [
+  //   "-Dtarget=wasm32-emscripten"
+  // ],
+  // does not seem to work...
+  //"zig.zls.warnStyle": true,
+  "[zig]": {
+    // The Zig FAQ answers some common questions about Zig's formatter (`zig fmt`)
+    // https://github.com/ziglang/zig/wiki/FAQ
+    //
+    "editor.formatOnSave": false,
+    // "editor.inlayHints.enabled": "off",
+  },
+  "editor.semanticTokenColorCustomizations": {
+    "rules": {
+      "*.deprecated": {
+        // highlight semantic tokens that are marked as "deprecated"
+        "strikethrough": true
+      }
+    }
+  },
+  "prettier.enable": false
+}
