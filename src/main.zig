@@ -1,7 +1,7 @@
 const std = @import("std");
 const root = @import("rootlib");
-// const three = @import("three");
-// const Application = three.Application;
+
+const assert = std.debug.assert;
 
 pub fn main() !void {
     // Prints to stderr, ignoring potential errors.
@@ -12,12 +12,27 @@ pub fn main() !void {
     std.log.scoped(.webgpu).warn("warn msg", .{});
     std.log.scoped(.webgpu).err("err msg", .{});
 
-    // var application = Application.init(std.heap.page_allocator) catch |err| {
-    //     std.debug.print("Failed to initialize Application: {s}\n", .{@errorName(err)});
-    //     return err;
-    // };
-    // defer application.deinit();
-    // application.run();
-
+    try root.doit();
     try root.bufferedPrint();
+
+    // const thread1 = try std.Thread.spawn(.{}, testTls, .{});
+    // const thread2 = try std.Thread.spawn(.{}, testTls, .{});
+
+
+    // std.debug.print("Main thread ID: {any}\n", .{std.Thread.getCurrentId()});
+    // //std.debug.print("Spawned thread handle ID from main: {any}\n", .{thread2.getCurrentId()});
+
+
+    // testTls();
+    // thread1.join();
+    // thread2.join();
 }
+
+// fn testTls() void {
+//     assert(x == 1234);
+//     x += 1;
+//     assert(x == 1235);
+//     std.debug.print("Inside spawned thread. My ID: {any}\n", .{std.Thread.getCurrentId()});
+// }
+
+// threadlocal var x: i32 = 1234;

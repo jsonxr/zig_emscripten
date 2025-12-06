@@ -1,8 +1,13 @@
 const std = @import("std");
 const emscripten_helpers = @import("build-emscripten.zig");
 
-pub fn build(b: *std.Build) void {
-    const target = b.standardTargetOptions(.{});
+
+// VSCODE sets the target we want for our code completions and warnings
+const VSCODE: std.Target.Query = .{};
+//const VSCODE: std.Target.Query = .{ .cpu_arch = .wasm32, .os_tag = .emscripten };
+
+pub fn build(b: *std.Build) !void {
+    const target = b.standardTargetOptions(.{ .default_target = VSCODE });
     const optimize = b.standardOptimizeOption(.{});
 
     // Get the three dependency
@@ -26,6 +31,7 @@ pub fn build(b: *std.Build) void {
         .target = target,
         .optimize = optimize,
         .imports = &.{
+            .{ .name = "three", .module = mod_three },
             .{ .name = "rootlib", .module = mod_root },
         },
     });

@@ -1,9 +1,18 @@
 # Build
 
+```sh
+# Web
+bin/install.sh
+zig build -Dtarget=wasm32-emscripten
+npx http-server zig-out/web # Look at console.logs...
+
+# Native
+zig build
+zig-out/bin/temp
+```
+
 - [dawn](docs/DAWN.md)
 - [emscripten](docs/EMSCRIPTEN.md)
-
-
 
 ## versions
 - zig: 0.15.2

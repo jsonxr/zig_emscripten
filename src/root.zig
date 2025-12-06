@@ -1,6 +1,6 @@
 //! By convention, root.zig is the root source file when making a library.
 const std = @import("std");
-const three = @import("three").bufferedPrint;
+const three = @import("three");
 
 pub fn bufferedPrint() !void {
     // Stdout is for the actual output of your application, for example if you
@@ -15,7 +15,7 @@ pub fn bufferedPrint() !void {
 
     try stdout.flush(); // Don't forget to flush!
 
-    try three();
+    try three.bufferedPrint();
 }
 
 pub fn add(a: i32, b: i32) i32 {
@@ -28,4 +28,14 @@ test {
 
 test "basic add functionality" {
     try std.testing.expect(add(3, 7) == 10);
+}
+
+pub fn doit() !void {
+    var application = three.Application.init(std.heap.page_allocator) catch |err| {
+        std.debug.print("Failed to initialize Application: {s}\n", .{@errorName(err)});
+        return err;
+    };
+    defer application.deinit();
+    application.run();
+
 }

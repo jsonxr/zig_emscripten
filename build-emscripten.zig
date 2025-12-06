@@ -20,6 +20,7 @@ pub fn createEmccStep(b: *std.Build, opts: EmccStepOptions) *std.Build.Step {
         "upstream/emscripten/cache/ports/emdawnwebgpu/emdawnwebgpu_pkg/webgpu/include/",
     ));
     opts.mod_main.addSystemIncludePath(emsdk_dep.path("upstream/emscripten/cache/sysroot/include/"));
+    opts.mod_main.single_threaded = true;
 
     const lib = b.addLibrary(.{
         .name = "lib_main",
@@ -51,6 +52,15 @@ pub fn createEmccStep(b: *std.Build, opts: EmccStepOptions) *std.Build.Step {
     cmd.addPrefixedFileArg("--shell-file=", opts.shell_file);
     cmd.addArg("--use-port=emdawnwebgpu");
     cmd.addArg("-sUSE_GLFW=3");
+    // cmd.addArg("-sUSE_PTHREADS=1");
+    // cmd.addArg("-sWASM_WORKERS=1"); // atomics
+    // cmd.addArg("-pthread");
+    // cmd.addArg("-sPTHREAD_POOL_SIZE=8");
+    //cmd.addArg("-sSHARED_MEMORY=1");
+    //cmd.addArg("-sINITIAL_MEMORY=2GB");
+    // -s PROXY_TO_PTHREAD=1   # optional, depends on design
+
+
     //"-sUSE_OFFSET_CONVERTER",
     // "-sASYNCIFY=1", // Promises from js? This was enabled but doesn't seem to break anything
     // "-sINITIAL_MEMORY=2147483648", // 2Gb to start... Does this work? when changing to -sMALLOC=emmalloc-memvalidate-verbose i still see lots of memory requests

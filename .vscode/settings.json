@@ -1,8 +1,9 @@
 {
   "files.exclude": {
     ".vscode": true,
-    "old": true,
-    "zig-out": true
+    "**/.zig-cache": true,
+    "**/zig-out": true,
+    "old": true
   },
   //   // ZIG
   // "zig.buildOnSave": false,
